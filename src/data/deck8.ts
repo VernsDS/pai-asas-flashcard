@@ -48,7 +48,7 @@ export const deck8: FlashcardDeck = {
       id: 'b8-q1',
       type: 'pg',
       topic: 'Bab 3 - Makna Salat',
-      prompt: 'Pengertian salat secara istilah yang tepat menurut Buku PAI Kelas VII adalah...',
+      prompt: 'Secara istilah, pengertian salat yang tepat adalah...',
       options: [
         'Mengingat Allah Swt. di dalam hati kapan pun dan di mana pun',
         'Semua perkataan dan perbuatan yang dimulai dengan takbiratul ihram dan diakhiri dengan salam',
@@ -226,7 +226,7 @@ export const deck8: FlashcardDeck = {
       id: 'b8-q13',
       type: 'pg',
       topic: 'Bab 4 - Daftar 15 Ayat Sajdah',
-      prompt: 'Surah di dalam Al-Qur\'an yang memiliki DUA ayat sajdah sekaligus (ayat 18 dan ayat 77) menurut Buku PAI Kelas VII adalah...',
+      prompt: 'Surah di dalam Al-Qur\'an yang memiliki DUA ayat sajdah sekaligus (ayat 18 dan ayat 77) adalah...',
       options: ['Q.S. al-A\'raf', 'Q.S. al-Hajj', 'Q.S. Maryam', 'Q.S. al-\'Alaq'],
       correctIndex: 1,
       explanation: 'Q.S. al-Hajj/22 memiliki 2 ayat sajdah, yaitu ayat 18 dan ayat 77, dari total 15 ayat sajdah dalam Al-Qur\'an.',
@@ -407,7 +407,7 @@ export const deck8: FlashcardDeck = {
       id: 'b8-q26',
       type: 'pgk',
       topic: 'Bab 4 - Ayat Sajdah',
-      prompt: 'Manakah yang termasuk dalam daftar 15 ayat sajdah menurut Buku PAI Kelas VII? (Pilih 3 jawaban)',
+      prompt: 'Manakah yang termasuk dalam 15 ayat sajdah di dalam Al-Qur\'an? (Pilih 3 jawaban)',
       options: [
         'Q.S. as-Sajdah/32:15',
         'Q.S. al-Insyiqaq/84:21',
@@ -632,7 +632,7 @@ export const deck8: FlashcardDeck = {
       id: 'b8-q44',
       type: 'essay',
       topic: 'Bab 1 & 2 - Pedoman Hidup & Asmaul Husna',
-      prompt: 'Sebutkan 4 fungsi Hadis terhadap Al-Qur\'an secara singkat, lalu tuliskan arti 4 Asmaul Husna yang dipelajari di Bab 2!',
+      prompt: 'Sebutkan 4 fungsi Hadis terhadap Al-Qur\'an secara singkat, lalu tuliskan arti dari Al-\'Alim, Al-Khabir, As-Sami\', dan Al-Bashir!',
       modelAnswer:
         '4 fungsi Hadis: Bayan al-Taqrir (memperkuat Al-Qur\'an), Bayan al-Tafsir (merinci ayat global/mutlak/umum), Bayan al-Tasyri\' (menetapkan hukum baru seperti zakat fitrah), dan Bayan al-Nasakh (membatalkan hukum terdahulu demi kemaslahatan). 4 Asmaul Husna: Al-\'Alim (Maha Mengetahui), Al-Khabir (Maha Memberitahu/Teliti), As-Sami\' (Maha Mendengar), dan Al-Bashir (Maha Melihat).',
       keywords: ['taqrir', 'tafsir', 'tasyri', 'nasakh', 'mengetahui', 'melihat'],

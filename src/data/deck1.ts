@@ -153,7 +153,7 @@ export const deck1: FlashcardDeck = {
       id: 'b1-q4',
       type: 'pg',
       topic: 'Q.S. an-Nisa/4:59',
-      prompt: 'Dalam Q.S. an-Nisa/4:59, siapa saja yang termasuk dalam golongan "Ulil Amri" menurut Buku PAI Kelas VII?',
+      prompt: 'Dalam Q.S. an-Nisa/4:59, siapa saja yang termasuk dalam golongan "Ulil Amri"?',
       options: [
         'Hanya para pemimpin pasukan perang saja',
         'Pemimpin pemerintahan dan para ulama',
@@ -360,7 +360,7 @@ export const deck1: FlashcardDeck = {
       id: 'b1-q19',
       type: 'pg',
       topic: 'Kisah Inspiratif Imam Syafi\'i',
-      prompt: 'Pada bagian Inspirasiku Bab 1, Imam al-Syafi\'i (Muhammad bin Idris) dikisahkan telah menghafal Al-Qur\'an pada usia...',
+      prompt: 'Imam al-Syafi\'i (Muhammad bin Idris) merupakan ulama besar mazhab fikih yang telah menghafal Al-Qur\'an sejak usia...',
       options: ['5 tahun', '7 tahun', '10 tahun', '14 tahun'],
       correctIndex: 1,
       explanation: 'Imam al-Syafi\'i hafal Al-Qur\'an pada usia 7 tahun, hafal banyak hadis usia 9 tahun, pergi belajar ke Mekah usia 10 tahun, dan menjadi mufti usia 14 tahun.',
@@ -389,7 +389,7 @@ export const deck1: FlashcardDeck = {
       id: 'b1-q21',
       type: 'pgk',
       topic: 'Definisi Al-Qur\'an',
-      prompt: 'Manakah yang merupakan ciri-ciri Al-Qur\'an secara istilah menurut Buku PAI Kelas VII? (Pilih 3 jawaban)',
+      prompt: 'Manakah yang merupakan unsur-unsur definisi Al-Qur\'an secara istilah? (Pilih 3 jawaban)',
       options: [
         'Wahyu Allah Swt. yang menjadi mukjizat Nabi Muhammad saw.',
         'Diriwayatkan secara mutawatir dan tertulis dalam mushaf',
@@ -471,7 +471,7 @@ export const deck1: FlashcardDeck = {
       id: 'b1-q27',
       type: 'pgk',
       topic: 'Semangat Mendalami Al-Qur\'an & Hadis',
-      prompt: 'Perilaku yang mencerminkan semangat mendalami Al-Qur\'an dan Hadis sesuai Bab 1 adalah... (Pilih 3 jawaban)',
+      prompt: 'Perilaku yang mencerminkan semangat mendalami Al-Qur\'an dan Hadis dalam kehidupan sehari-hari adalah... (Pilih 3 jawaban)',
       options: [
         'Membaca Al-Qur\'an dengan tajwid yang baik serta memahami terjemahannya',
         'Membaca buku-buku tafsir dan kitab yang membahas Hadis',
@@ -522,7 +522,7 @@ export const deck1: FlashcardDeck = {
       id: 'b1-q30',
       type: 'pgk',
       topic: 'Kandungan Q.S. an-Nahl/16:64',
-      prompt: 'Berdasarkan Ikhtisar Bab 1, perkara agama yang sering diperdebatkan dan harus dikembalikan kepada Al-Qur\'an dan Hadis meliputi... (Pilih 2 jawaban)',
+      prompt: 'Perkara agama yang apabila diperdebatkan wajib dikembalikan kepada Al-Qur\'an dan Hadis berdasarkan Q.S. an-Nahl/16:64 meliputi... (Pilih 2 jawaban)',
       options: [
         'Masalah tauhid dan takdir',
         'Masalah hukum agama Islam',
@@ -643,7 +643,7 @@ export const deck1: FlashcardDeck = {
       id: 'b1-q41',
       type: 'essay',
       topic: 'Definisi Al-Qur\'an',
-      prompt: 'Jelaskan pengertian Al-Qur\'an secara bahasa dan secara istilah menurut Buku PAI Kelas VII!',
+      prompt: 'Jelaskan pengertian Al-Qur\'an secara bahasa dan secara istilah!',
       modelAnswer:
         'Secara bahasa, Al-Qur\'an berasal dari kata qara\'a yang berarti bacaan. Secara istilah, Al-Qur\'an adalah wahyu Allah Swt. berbahasa Arab yang menjadi mukjizat, diturunkan kepada Nabi Muhammad saw., tertulis dalam mushaf mulai Surah al-Fatihah sampai an-Nas, diriwayatkan secara mutawatir, dan membacanya bernilai ibadah.',
       keywords: ['bacaan', 'wahyu', 'mukjizat', 'mushaf', 'mutawatir', 'ibadah'],
@@ -691,7 +691,7 @@ export const deck1: FlashcardDeck = {
       id: 'b1-q45',
       type: 'essay',
       topic: 'Perbedaan Sunah, Hadis, Khabar, Asar',
-      prompt: 'Apa perbedaan antara Sunah, Hadis, Khabar, dan Asar menurut Tabel 1.4 Buku PAI Kelas VII?',
+      prompt: 'Jelaskan perbedaan antara Sunah, Hadis, Khabar, dan Asar dalam ilmu hadis!',
       modelAnswer:
         'Sunah adalah semua yang bersumber dari Nabi Muhammad saw. termasuk perkataan, perbuatan, taqrir, tabiat, budi pekerti, dan perjalanan hidupnya. Hadis adalah perkataan, perbuatan, dan taqrir Nabi Muhammad saw. Khabar adalah sesuatu yang disandarkan kepada Nabi dan selain Nabi. Asar adalah sesuatu yang disandarkan kepada sahabat dan tabiin.',
       keywords: ['sunah', 'hadis', 'khabar', 'asar', 'sahabat', 'taqrir'],

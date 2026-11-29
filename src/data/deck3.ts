@@ -329,7 +329,7 @@ export const deck3: FlashcardDeck = {
       id: 'b3-q19',
       type: 'pg',
       topic: 'Kisah Sahabat Khusyuk',
-      prompt: 'Sahabat Nabi yang dikisahkan pada rubrik Inspirasiku Bab 3 tetap khusyuk melaksanakan salat ketika betisnya yang sakit parah harus dipotong (diamputasi) adalah...',
+      prompt: 'Sahabat Rasulullah saw. yang tetap khusyuk melaksanakan salat ketika kakinya yang sakit parah harus diamputasi adalah...',
       options: ['\'Urwah bin Zubair', 'Bilal bin Rabah', 'Zaid bin Tsabit', 'Abu Hurairah'],
       correctIndex: 0,
       explanation: '\'Urwah bin Zubair meminta kakinya dipotong saat ia sedang salat, dan ia tidak merasakan sakit karena hatinya tertuju penuh kepada Allah Swt.',
@@ -409,7 +409,7 @@ export const deck3: FlashcardDeck = {
       id: 'b3-q24',
       type: 'pgk',
       topic: 'Tiga Cara Berzikir',
-      prompt: 'Berdasarkan Buku PAI Kelas VII Bab 3, cara berzikir kepada Allah Swt. dilakukan melalui tiga jalur, yaitu... (Pilih 3 jawaban)',
+      prompt: 'Cara berzikir kepada Allah Swt. dalam ajaran Islam dapat dilakukan melalui tiga bentuk, yaitu... (Pilih 3 jawaban)',
       options: [
         'Zikir dengan hati (tafakur merenungkan ciptaan Allah)',
         'Zikir dengan ucapan (tasbih, tahmid, tahlil, takbir, tilawah, salawat)',
@@ -426,7 +426,7 @@ export const deck3: FlashcardDeck = {
       id: 'b3-q25',
       type: 'pgk',
       topic: 'Manfaat & Hikmah Salat Zikir',
-      prompt: 'Manakah yang merupakan hikmah melaksanakan salat dan zikir menurut Buku PAI Kelas VII? (Pilih 3 jawaban)',
+      prompt: 'Manakah yang merupakan hikmah melaksanakan salat dan zikir dalam kehidupan sehari-hari? (Pilih 3 jawaban)',
       options: [
         'Memperoleh ketenangan jiwa dan menjauhkan diri dari kelalaian',
         'Melatih hidup disiplin dan taat pada peraturan',
@@ -460,7 +460,7 @@ export const deck3: FlashcardDeck = {
       id: 'b3-q27',
       type: 'pgk',
       topic: 'Waktu Luang untuk Berzikir',
-      prompt: 'Buku PAI Kelas VII mencontohkan momen waktu luang yang sangat baik dimanfaatkan untuk berzikir, antara lain... (Pilih 2 jawaban)',
+      prompt: 'Momen waktu luang yang sangat baik dimanfaatkan untuk berzikir agar terhindar dari perbuatan sia-sia antara lain... (Pilih 2 jawaban)',
       options: [
         'Saat menunggu transportasi umum atau menunggu teman datang',
         'Saat menunggu waktu salat atau menunggu berbuka puasa',
@@ -477,7 +477,7 @@ export const deck3: FlashcardDeck = {
       id: 'b3-q28',
       type: 'pgk',
       topic: 'Ciri Orang Celaka dalam Q.S. al-Ma\'un',
-      prompt: 'Berdasarkan Q.S. al-Ma\'un/107:4-7 yang dikutip di Bab 3, sifat tercela yang diancam celaka oleh Allah Swt. adalah... (Pilih 3 jawaban)',
+      prompt: 'Berdasarkan Q.S. al-Ma\'un/107:4-7, sifat tercela orang yang salat namun tetap diancam celaka oleh Allah Swt. adalah... (Pilih 3 jawaban)',
       options: [
         'Orang-orang yang lalai terhadap salatnya',
         'Orang-orang yang berbuat ria (pamer)',
@@ -494,7 +494,7 @@ export const deck3: FlashcardDeck = {
       id: 'b3-q29',
       type: 'pgk',
       topic: 'Kisah Sahabat Khusyuk',
-      prompt: 'Dua sahabat Rasulullah saw. yang dijadikan teladan kekhusyukan salat pada rubrik Inspirasiku Bab 3 adalah... (Pilih 2 jawaban)',
+      prompt: 'Dua sahabat Rasulullah saw. yang masyhur menjadi teladan kekhusyukan salat bahkan dalam keadaan kritis adalah... (Pilih 2 jawaban)',
       options: ['\'Urwah bin Zubair', 'Khubaib', 'Tariq bin Ziyad', 'Mu\'awiyah bin Abu Sufyan'],
       correctIndices: [0, 1],
       selectCount: 2,
@@ -627,7 +627,7 @@ export const deck3: FlashcardDeck = {
       id: 'b3-q41',
       type: 'essay',
       topic: 'Pengertian Salat dan Zikir',
-      prompt: 'Jelaskan pengertian salat dan zikir secara bahasa dan secara istilah menurut Buku PAI Kelas VII!',
+      prompt: 'Jelaskan pengertian salat dan zikir secara bahasa dan secara istilah!',
       modelAnswer:
         'Salat secara bahasa berarti doa atau doa meminta kebaikan; secara istilah adalah semua perkataan dan perbuatan yang dimulai dengan takbiratul ihram dan diakhiri dengan salam. Zikir secara bahasa berarti ingat; secara istilah adalah mengingat Allah Swt. sebagai upaya mendekatkan diri kepada-Nya.',
       keywords: ['doa', 'takbiratul ihram', 'salam', 'ingat', 'mendekatkan diri'],

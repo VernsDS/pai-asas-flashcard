@@ -97,7 +97,7 @@ export const deck6: FlashcardDeck = {
       id: 'b6-q4',
       type: 'pg',
       topic: 'Bab 1 - Sunah vs Hadis',
-      prompt: 'Semua yang bersumber dari Nabi Muhammad saw. meliputi perkataan, perbuatan, taqrir, tabiat, budi pekerti, dan perjalanan hidupnya menurut Tabel 1.4 Buku PAI disebut...',
+      prompt: 'Semua yang bersumber dari Nabi Muhammad saw. baik perkataan, perbuatan, taqrir, tabiat, budi pekerti, maupun perjalanan hidupnya disebut...',
       options: ['Asar', 'Khabar', 'Sunah', 'Mushaf'],
       correctIndex: 2,
       explanation: 'Sunah mencakup seluruh aspek dari Nabi Muhammad saw. termasuk tabiat, budi pekerti, dan perjalanan hidupnya.',

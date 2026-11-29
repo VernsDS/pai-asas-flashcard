@@ -75,7 +75,7 @@ export const deck7: FlashcardDeck = {
       id: 'b7-q2',
       type: 'pg',
       topic: 'Bab 1 - Definisi Al-Qur\'an',
-      prompt: 'Definisi Al-Qur\'an secara istilah yang paling lengkap dan tepat menurut Buku PAI Kelas VII adalah...',
+      prompt: 'Secara istilah, Al-Qur\'an didefinisikan sebagai...',
       options: [
         'Wahyu Allah Swt. yang menjadi mukjizat dan diturunkan kepada Nabi Muhammad saw., ditulis dalam mushaf, diriwayatkan secara mutawatir, dan membacanya bernilai ibadah',
         'Perkataan, perbuatan, dan ketetapan Nabi Muhammad saw. yang dibukukan oleh para sahabat',
@@ -309,7 +309,7 @@ export const deck7: FlashcardDeck = {
       id: 'b7-q19',
       type: 'pg',
       topic: 'Bab 3 - Zikir & Salat',
-      prompt: 'Pernyataan yang paling tepat mengenai hubungan antara salat dan zikir menurut Buku PAI Kelas VII adalah...',
+      prompt: 'Pernyataan yang paling tepat mengenai hubungan antara salat dan zikir dalam Islam adalah...',
       options: [
         'Salat dan zikir terpisah sehingga orang yang salat tidak sedang berzikir',
         'Salat merupakan zikir paling utama karena di dalamnya terdapat tasbih, tahmid, takbir, dan doa untuk mencegah keji dan mungkar',

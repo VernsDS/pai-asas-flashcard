@@ -155,7 +155,7 @@ export const deck2: FlashcardDeck = {
       id: 'b2-q6',
       type: 'pg',
       topic: 'Makna Al-Khabir',
-      prompt: 'Dalam Buku PAI Kelas VII, Al-Khabir diartikan sebagai Allah Swt. Maha Memberitahu dan Maha Teliti. Ayat yang menjadi dalil Al-Khabir adalah...',
+      prompt: 'Al-Khabir memiliki arti bahwa Allah Swt. Maha Memberitahu dan Maha Teliti terhadap segala sesuatu. Ayat Al-Qur\'an yang menjadi dalil Al-Khabir adalah...',
       arabic: 'اَلَا يَعْلَمُ مَنْ خَلَقَۗ وَهُوَ اللَّطِيْفُ الْخَبِيْرُ',
       options: ['Q.S. al-Mulk/67:14', 'Q.S. al-Isra\'/17:1', 'Q.S. al-An\'am/6:80', 'Q.S. al-Baqarah/2:137'],
       correctIndex: 0,
@@ -265,7 +265,7 @@ export const deck2: FlashcardDeck = {
       id: 'b2-q15',
       type: 'pg',
       topic: 'Ungkapan Teladan',
-      prompt: 'Dalam Bab 2 terdapat ungkapan "Tangan di atas lebih baik daripada tangan di bawah". Makna "tangan di atas" adalah...',
+      prompt: 'Rasulullah saw. bersabda bahwa "Tangan di atas lebih baik daripada tangan di bawah". Makna "tangan di atas" adalah...',
       options: [
         'Orang yang memiliki jabatan paling tinggi',
         'Orang yang suka memberi atau menolong orang lain',
@@ -325,7 +325,7 @@ export const deck2: FlashcardDeck = {
       id: 'b2-q19',
       type: 'pg',
       topic: 'Kisah Inspiratif Bab 2',
-      prompt: 'Pada bagian Inspirasiku Bab 2 (Kisah Suami Istri yang Sedang Tertimpa Kelaparan), istri yang kelaparan memohon kepada Allah dengan doa, lalu Allah mengabulkannya dengan...',
+      prompt: 'Dalam kisah nubuat tentang sepasang suami istri yang sedang tertimpa kelaparan, sang istri berdoa memohon pertolongan Allah Swt., lalu Allah mengabulkan doanya dengan...',
       options: [
         'Menurunkan hujan deras di padang pasir',
         'Memenuhi piring dengan adonan, daging di tungku, dan batu giling yang menumbuk biji-bijian',
@@ -439,7 +439,7 @@ export const deck2: FlashcardDeck = {
       id: 'b2-q26',
       type: 'pgk',
       topic: 'Dalil Al-Qur\'an Bab 2',
-      prompt: 'Manakah pasangan surah dan Asmaul Husna yang sesuai dengan Buku PAI Kelas VII? (Pilih 2 jawaban)',
+      prompt: 'Manakah pasangan dalil surah Al-Qur\'an dan Asmaul Husna yang tepat? (Pilih 2 jawaban)',
       options: [
         'Q.S. al-An\'am/6:59 -> Al-\'Alim',
         'Q.S. al-Mulk/67:14 -> Al-Khabir',
