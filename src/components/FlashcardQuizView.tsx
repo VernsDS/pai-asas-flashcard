@@ -39,6 +39,15 @@ const TYPE_BADGES: Record<QuestionType, string> = {
   essay: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
 };
 
+const DECK_BAR_COLORS: Record<FlashcardDeck['accentColor'], string> = {
+  emerald: 'bg-emerald-400',
+  sky: 'bg-sky-400',
+  amber: 'bg-amber-400',
+  violet: 'bg-violet-400',
+  rose: 'bg-rose-400',
+  teal: 'bg-teal-400',
+};
+
 export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
   deck,
   deckProgress,
@@ -73,7 +82,6 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
     }
 
     if (isShuffled) {
-      // Deterministic Fisher-Yates using shuffleSeed
       let seed = shuffleSeed + 1337;
       for (let i = list.length - 1; i > 0; i--) {
         seed = (seed * 9301 + 49297) % 233280;
@@ -88,7 +96,6 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
   const currentQ: Question | undefined = activeQuestions[safeIndex];
   const currentRecord = currentQ ? deckProgress[currentQ.id] : undefined;
 
-  // Reset local draft when changing question
   useEffect(() => {
     if (!currentQ) return;
     if (currentRecord) {
@@ -104,7 +111,6 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
     }
   }, [currentQ?.id, currentRecord]);
 
-  // Keyboard navigation (left/right arrows) when not typing in textarea
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -199,7 +205,6 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
     }
   };
 
-  // Breakdown counts for summary screen
   const typeStats = (['pg', 'pgk', 'bs', 'essay'] as QuestionType[]).map((t) => {
     const qs = deck.questions.filter((q) => q.type === t);
     const done = qs.filter((q) => Boolean(deckProgress[q.id])).length;
@@ -211,8 +216,9 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
     return (
       <div className="mx-auto max-w-3xl px-4 pb-20 pt-8 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.28 }}
           className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 sm:p-8"
         >
           <div className="flex items-center gap-3">
@@ -232,21 +238,20 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
               <p className="text-xs text-zinc-500">Nilai (Skala 100)</p>
               <p className="mt-1 font-mono text-3xl font-extrabold text-white">{score100}</p>
             </div>
-            <div className="rounded-xl border border-zinc-800 bg-black p-4 text-center">
-              <p className="text-xs text-zinc-500">Benar</p>
+            <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 text-center">
+              <p className="text-xs text-zinc-400">Benar</p>
               <p className="mt-1 font-mono text-3xl font-extrabold text-emerald-400">
                 {correctInDeck}
               </p>
             </div>
-            <div className="rounded-xl border border-zinc-800 bg-black p-4 text-center">
-              <p className="text-xs text-zinc-500">Salah / Belum</p>
+            <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-4 text-center">
+              <p className="text-xs text-zinc-400">Salah / Belum</p>
               <p className="mt-1 font-mono text-3xl font-extrabold text-rose-400">
                 {deck.questions.length - correctInDeck}
               </p>
             </div>
           </div>
 
-          {/* Breakdown per type */}
           <div className="mt-6 space-y-2">
             <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
               Rincian per Tipe Soal
@@ -461,11 +466,11 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Progress Bar */}
+      {/* Progress Bar with Deck Accent Color */}
       <div className="mb-5 flex items-center gap-3">
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-900">
+        <div className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-900">
           <motion.div
-            className="h-full rounded-full bg-white"
+            className={`h-full rounded-full ${DECK_BAR_COLORS[deck.accentColor]}`}
             animate={{
               width: `${
                 activeQuestions.length > 0
@@ -473,7 +478,7 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                   : 0
               }%`,
             }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.28 }}
           />
         </div>
         <span className="font-mono text-xs text-zinc-400">
@@ -497,12 +502,16 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
         <AnimatePresence mode="wait">
           <motion.div
             key={currentQ.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="rounded-2xl border border-zinc-800/90 bg-zinc-950 p-5 sm:p-7"
+            initial={{ opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -12 }}
+            transition={{ duration: 0.22 }}
+            className="relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-950 p-5 sm:p-7"
           >
+            <div
+              className={`absolute inset-x-0 top-0 h-[2px] opacity-80 ${DECK_BAR_COLORS[deck.accentColor]}`}
+            />
+
             {/* Card Header Metadata */}
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -560,10 +569,11 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                   }
 
                   return (
-                    <button
+                    <motion.button
                       key={idx}
                       type="button"
                       disabled={isAnswered}
+                      whileTap={!isAnswered ? { scale: 0.99 } : undefined}
                       onClick={() => handleSelectPG(idx)}
                       className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-sm transition ${cardClass}`}
                     >
@@ -577,7 +587,7 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                       {isAnswered && isPicked && !isRight && (
                         <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
                       )}
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -621,10 +631,11 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                     }
 
                     return (
-                      <button
+                      <motion.button
                         key={idx}
                         type="button"
                         disabled={isAnswered}
+                        whileTap={!isAnswered ? { scale: 0.99 } : undefined}
                         onClick={() => handleTogglePGK(idx)}
                         className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-sm transition ${cardClass}`}
                       >
@@ -643,7 +654,7 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                             {isChecked ? 'Benar' : 'Seharusnya dipilih'}
                           </span>
                         )}
-                      </button>
+                      </motion.button>
                     );
                   })}
                 </div>
@@ -653,7 +664,7 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                     type="button"
                     disabled={pgkSelection.length === 0}
                     onClick={handleSubmitPGK}
-                    className="mt-4 inline-flex items-center justify-center rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-black transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="mt-4 inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-2.5 text-xs font-bold text-black transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Cek Jawaban PGK
                   </button>
@@ -686,10 +697,11 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                   }
 
                   return (
-                    <button
+                    <motion.button
                       key={String(opt.val)}
                       type="button"
                       disabled={isAnswered}
+                      whileTap={!isAnswered ? { scale: 0.98 } : undefined}
                       onClick={() => handleSelectBS(opt.val)}
                       className={`flex items-center justify-center gap-2 rounded-xl border py-4 text-sm font-bold transition ${btnClass}`}
                     >
@@ -700,7 +712,7 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                       {isAnswered && isPicked && !isRight && (
                         <XCircle className="h-4 w-4 text-rose-400" />
                       )}
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -715,14 +727,14 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                   onChange={(e) => setEssayDraft(e.target.value)}
                   disabled={Boolean(currentRecord)}
                   placeholder="Tulis jawabanmu di sini dengan bahasamu sendiri lalu tekan Periksa Jawaban..."
-                  className="w-full rounded-xl border border-zinc-800 bg-black p-3.5 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 focus:border-zinc-600 focus:outline-none disabled:opacity-75"
+                  className="w-full rounded-xl border border-zinc-800 bg-black p-3.5 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 focus:border-emerald-500/50 focus:outline-none disabled:opacity-75"
                 />
 
                 {!essayChecked && !currentRecord && (
                   <button
                     type="button"
                     onClick={handleCheckEssay}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-black transition hover:bg-zinc-200"
+                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 text-xs font-bold text-black transition hover:bg-emerald-300"
                   >
                     Periksa Jawaban & Lihat Kunci
                   </button>
@@ -799,14 +811,22 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
             <AnimatePresence>
               {currentRecord && (
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={
+                    currentRecord.isCorrect
+                      ? { opacity: 0, scale: 0.97, y: 8 }
+                      : { opacity: 0, x: -8 }
+                  }
+                  animate={
+                    currentRecord.isCorrect
+                      ? { opacity: 1, scale: 1, y: 0 }
+                      : { opacity: 1, x: [0, -6, 6, -4, 4, 0] }
+                  }
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.32 }}
                   className={`mt-6 rounded-xl border p-4 sm:p-5 ${
                     currentRecord.isCorrect
-                      ? 'border-emerald-500/35 bg-emerald-500/[0.06]'
-                      : 'border-rose-500/35 bg-rose-500/[0.06]'
+                      ? 'border-emerald-500/40 bg-emerald-500/[0.08]'
+                      : 'border-rose-500/40 bg-rose-500/[0.08]'
                   }`}
                 >
                   <div className="flex items-center gap-2">
@@ -832,13 +852,13 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                     <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                       Alasan & Pembahasan
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed text-zinc-200">
+                    <p className="mt-1 text-sm leading-relaxed text-zinc-100">
                       {currentQ.explanation}
                     </p>
                   </div>
 
                   {/* Cuplikan Materi Buku */}
-                  <div className="mt-3.5 rounded-lg border border-zinc-800/80 bg-black/80 p-3.5">
+                  <div className="mt-3.5 rounded-lg border border-zinc-800/80 bg-black/85 p-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
                         <Info className="h-3.5 w-3.5" />
@@ -868,10 +888,11 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                 Sebelumnya
               </button>
 
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.97 }}
                 onClick={handleNext}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-black transition hover:bg-zinc-200 active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-black transition hover:bg-zinc-200"
               >
                 {safeIndex < activeQuestions.length - 1 ? (
                   <>
@@ -884,7 +905,7 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                     <Award className="h-3.5 w-3.5" />
                   </>
                 )}
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         </AnimatePresence>
