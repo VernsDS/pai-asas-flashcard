@@ -4,7 +4,7 @@ export const deck8: FlashcardDeck = {
   id: 'final-fokus-bab3-4',
   code: 'FINAL B',
   title: 'FINAL ASAS - Versi Fokus Bab 3 & 4 (Bab 1-5)',
-  subtitle: '45 Soal Prediksi FINAL sesuai bocoran guru: fokus mendalam Bab 3 (Salat & Zikir) dan Bab 4 (3 Macam Sujud) ~62%, tetap lengkap Bab 1, 2, dan 5',
+  subtitle: '45 Soal Latihan FINAL: pendalaman Bab 3 (Salat & Zikir) dan Bab 4 (3 Macam Sujud) ~62%, tetap lengkap Bab 1, 2, dan 5',
   chapterLabel: 'Final · Fokus Bab 3-4',
   bookSource: 'Buku Siswa PAI Kelas VII Kemendikbudristek (Fokus Bab 3 & 4 + Inti Bab 1, 2, 5)',
   accentColor: 'amber',
@@ -13,7 +13,7 @@ export const deck8: FlashcardDeck = {
       id: 'b8-m1',
       title: '1. Strategi & Fokus Mendalam Bab 3 (Salat & Zikir) + Bab 4 (Macam Sujud)',
       summary:
-        'Versi FINAL B ini dirancang khusus sesuai info guru untuk memfokuskan latihan pada Bab 3 dan Bab 4 (28 dari 45 soal), sambil tetap menjaga penguasaan poin paling krusial dari Bab 1, Bab 2, dan Bab 5 (17 soal).',
+        'Versi FINAL B ini dirancang untuk memfokuskan latihan pada Bab 3 dan Bab 4 (28 dari 45 soal), sambil tetap menjaga penguasaan poin paling krusial dari Bab 1, Bab 2, dan Bab 5 (17 soal).',
       table: {
         headers: ['Fokus Utama', 'Porsi Soal', 'Hal Wajib Diingat di Ruang Ujian'],
         rows: [

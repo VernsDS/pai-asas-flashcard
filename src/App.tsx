@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { FLASHCARD_DECKS } from './data';
-import { AnswerRecord } from './types/flashcard';
+import { ALL_DECKS, getDecksBySubject } from './data';
+import { AnswerRecord, SubjectId } from './types/flashcard';
+import { SubjectSelectView } from './components/SubjectSelectView';
 import { DeckHomeView } from './components/DeckHomeView';
 import { MaterialBreakdownView } from './components/MaterialBreakdownView';
 import { FlashcardQuizView } from './components/FlashcardQuizView';
 
-const STORAGE_KEY = 'pai_asas_kelas7_progress_v1';
+const STORAGE_KEY = 'asas_pai_mtk_kelas7_progress_v2';
 
-type ViewMode = 'home' | 'material' | 'quiz';
+type ViewMode = 'subject' | 'home' | 'material' | 'quiz';
 
 function loadSavedProgress(): Record<string, Record<string, AnswerRecord>> {
   try {
@@ -24,8 +25,9 @@ function loadSavedProgress(): Record<string, Record<string, AnswerRecord>> {
 }
 
 export default function App() {
-  const [view, setView] = useState<ViewMode>('home');
-  const [activeDeckId, setActiveDeckId] = useState<string>(FLASHCARD_DECKS[0].id);
+  const [view, setView] = useState<ViewMode>('subject');
+  const [subject, setSubject] = useState<SubjectId>('pai');
+  const [activeDeckId, setActiveDeckId] = useState<string>(ALL_DECKS[0].id);
   const [progress, setProgress] = useState<Record<string, Record<string, AnswerRecord>>>(() =>
     loadSavedProgress()
   );
@@ -38,8 +40,15 @@ export default function App() {
     }
   }, [progress]);
 
-  const activeDeck =
-    FLASHCARD_DECKS.find((d) => d.id === activeDeckId) ?? FLASHCARD_DECKS[0];
+  const activeDeck = ALL_DECKS.find((d) => d.id === activeDeckId) ?? ALL_DECKS[0];
+
+  const handleSelectSubject = (subj: SubjectId) => {
+    setSubject(subj);
+    const firstDeck = getDecksBySubject(subj).all[0];
+    if (firstDeck) setActiveDeckId(firstDeck.id);
+    setView('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleOpenMaterial = (deckId: string) => {
     setActiveDeckId(deckId);
@@ -71,19 +80,37 @@ export default function App() {
     });
   };
 
-  const handleResetAll = () => {
-    setProgress({});
+  const handleResetSubject = (deckIds: string[]) => {
+    setProgress((prev) => {
+      const next = { ...prev };
+      deckIds.forEach((id) => {
+        delete next[id];
+      });
+      return next;
+    });
   };
 
   return (
     <div className="min-h-screen bg-black bg-grid-dark text-zinc-100">
+      {view === 'subject' && (
+        <SubjectSelectView
+          progress={progress}
+          onSelectSubject={handleSelectSubject}
+        />
+      )}
+
       {view === 'home' && (
         <DeckHomeView
-          decks={FLASHCARD_DECKS}
+          subject={subject}
           progress={progress}
+          onSwitchSubject={handleSelectSubject}
+          onBackToSubjects={() => {
+            setView('subject');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
           onOpenMaterial={handleOpenMaterial}
           onOpenQuiz={handleOpenQuiz}
-          onResetAll={handleResetAll}
+          onResetSubject={handleResetSubject}
         />
       )}
 

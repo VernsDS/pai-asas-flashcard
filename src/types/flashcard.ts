@@ -1,3 +1,5 @@
+export type SubjectId = 'pai' | 'mtk';
+
 export type QuestionType = 'pg' | 'pgk' | 'bs' | 'essay';
 
 export interface MaterialVerse {
@@ -19,6 +21,18 @@ export interface MaterialSection {
   verses?: MaterialVerse[];
   table?: MaterialTable;
   bookRef: string;
+}
+
+export interface EssayGuideItem {
+  label: string;
+  formulaOrCore: string;
+  exampleStep: string;
+}
+
+export interface EssayGuide {
+  title: string;
+  intro: string;
+  items: EssayGuideItem[];
 }
 
 export interface BaseQuestion {
@@ -60,12 +74,14 @@ export type Question = PGQuestion | PGKQuestion | BSQuestion | EssayQuestion;
 
 export interface FlashcardDeck {
   id: string;
+  subject?: SubjectId;
   code: string;
   title: string;
   subtitle: string;
   chapterLabel: string;
   bookSource: string;
   accentColor: 'emerald' | 'sky' | 'amber' | 'violet' | 'rose' | 'teal';
+  essayGuide?: EssayGuide;
   materials: MaterialSection[];
   questions: Question[];
 }

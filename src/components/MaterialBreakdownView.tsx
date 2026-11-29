@@ -11,6 +11,7 @@ import {
   Pause,
   Play,
   BookmarkCheck,
+  Highlighter,
 } from 'lucide-react';
 import { FlashcardDeck } from '../types/flashcard';
 
@@ -33,7 +34,6 @@ export const MaterialBreakdownView: React.FC<MaterialBreakdownViewProps> = ({
     typeof window !== 'undefined' && 'speechSynthesis' in window
   );
 
-  // Stop speech cleanly on unmount or deck change
   useEffect(() => {
     setOpenIds(deck.materials.map((m) => m.id));
     return () => {
@@ -50,13 +50,17 @@ export const MaterialBreakdownView: React.FC<MaterialBreakdownViewProps> = ({
   };
 
   const buildNarrationText = () => {
-    const parts: string[] = [
-      `Materi ${deck.chapterLabel}. ${deck.title}.`,
-    ];
+    const parts: string[] = [`Materi ${deck.chapterLabel}. ${deck.title}.`];
     deck.materials.forEach((sec) => {
       parts.push(`${sec.title}. ${sec.summary}`);
       sec.points.forEach((pt) => parts.push(pt));
     });
+    if (deck.essayGuide) {
+      parts.push(`${deck.essayGuide.title}. ${deck.essayGuide.intro}`);
+      deck.essayGuide.items.forEach((it) => {
+        parts.push(`${it.label}. ${it.formulaOrCore}. ${it.exampleStep}`);
+      });
+    }
     return parts.join(' ');
   };
 
@@ -140,7 +144,7 @@ export const MaterialBreakdownView: React.FC<MaterialBreakdownViewProps> = ({
               handleStopAudio();
               onStartQuiz();
             }}
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-1.5 text-xs font-semibold text-black transition hover:bg-zinc-200 active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-1.5 text-xs font-bold text-black transition hover:bg-zinc-200 active:scale-[0.98]"
           >
             Lanjut ke {deck.questions.length} Soal
             <ArrowRight className="h-3.5 w-3.5" />
@@ -158,7 +162,7 @@ export const MaterialBreakdownView: React.FC<MaterialBreakdownViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-black px-3 py-0.5 text-xs font-semibold text-zinc-300">
             <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
-            Tahap 1 · Breakdown Materi Buku Resmi
+            Tahap 1 · Breakdown Materi
           </span>
           <span className="font-mono text-xs text-zinc-500">{deck.code}</span>
         </div>
@@ -196,7 +200,7 @@ export const MaterialBreakdownView: React.FC<MaterialBreakdownViewProps> = ({
                 <button
                   type="button"
                   onClick={handlePlayAudio}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-black transition hover:bg-emerald-400"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-400 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-emerald-300"
                 >
                   <Play className="h-3.5 w-3.5" />
                   {isPaused ? 'Lanjut' : 'Putar'}
@@ -226,6 +230,48 @@ export const MaterialBreakdownView: React.FC<MaterialBreakdownViewProps> = ({
           </div>
         )}
       </motion.div>
+
+      {/* BRIGHT HIGH-CONTRAST SPECIAL ESSAY MATERIAL PANEL */}
+      {deck.essayGuide && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.32 }}
+          className="mb-6 rounded-2xl border-2 border-amber-300 bg-amber-200 p-5 text-zinc-950 shadow-[0_0_35px_-10px_rgba(251,191,36,0.45)] sm:p-6"
+        >
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+              <Highlighter className="h-3.5 w-3.5" />
+              Khusus Essay · Penting
+            </span>
+          </div>
+          <h2 className="text-lg font-extrabold tracking-tight text-zinc-950 sm:text-xl">
+            {deck.essayGuide.title}
+          </h2>
+          <p className="mt-1 text-xs font-medium leading-relaxed text-zinc-800 sm:text-sm">
+            {deck.essayGuide.intro}
+          </p>
+
+          <div className="mt-4 space-y-3">
+            {deck.essayGuide.items.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-amber-400/70 bg-white/95 p-4 text-zinc-900 shadow-sm"
+              >
+                <p className="text-xs font-extrabold uppercase tracking-wide text-amber-800">
+                  {item.label}
+                </p>
+                <p className="mt-1.5 font-mono text-xs font-bold leading-relaxed text-zinc-950 sm:text-sm">
+                  {item.formulaOrCore}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-700">
+                  {item.exampleStep}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      )}
 
       {/* Material Sections */}
       <div className="space-y-4">
@@ -267,7 +313,6 @@ export const MaterialBreakdownView: React.FC<MaterialBreakdownViewProps> = ({
                     <div className="space-y-4 border-t border-zinc-900 px-5 pb-5 pt-4">
                       <p className="text-sm leading-relaxed text-zinc-300">{sec.summary}</p>
 
-                      {/* Arabic Verses / Duas */}
                       {sec.verses && sec.verses.length > 0 && (
                         <div className="space-y-3">
                           {sec.verses.map((v) => (
@@ -289,7 +334,6 @@ export const MaterialBreakdownView: React.FC<MaterialBreakdownViewProps> = ({
                         </div>
                       )}
 
-                      {/* Reference Table */}
                       {sec.table && (
                         <div className="overflow-x-auto rounded-xl border border-zinc-800">
                           <table className="w-full min-w-[520px] border-collapse text-left text-xs">
@@ -324,7 +368,6 @@ export const MaterialBreakdownView: React.FC<MaterialBreakdownViewProps> = ({
                         </div>
                       )}
 
-                      {/* Bullet Points */}
                       <ul className="space-y-2">
                         {sec.points.map((pt, pIdx) => (
                           <li

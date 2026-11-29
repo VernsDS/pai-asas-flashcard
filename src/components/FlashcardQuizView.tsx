@@ -36,7 +36,7 @@ const TYPE_BADGES: Record<QuestionType, string> = {
   pg: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
   pgk: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
   bs: 'border-violet-500/30 bg-violet-500/10 text-violet-300',
-  essay: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+  essay: 'border-amber-300 bg-amber-300 text-black font-extrabold',
 };
 
 const DECK_BAR_COLORS: Record<FlashcardDeck['accentColor'], string> = {
@@ -744,19 +744,19 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                   <motion.div
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="space-y-3 rounded-xl border border-zinc-800 bg-black p-4"
+                    className="space-y-3 rounded-xl border-2 border-amber-300 bg-amber-200 p-4 text-zinc-950"
                   >
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                        Kunci Jawaban Ideal (Buku PAI)
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+                        Kunci Jawaban Ideal (Khusus Essay)
                       </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-zinc-200">
+                      <p className="mt-1.5 text-sm font-medium leading-relaxed text-zinc-950">
                         {currentQ.modelAnswer}
                       </p>
                     </div>
 
-                    <div className="border-t border-zinc-900 pt-3">
-                      <p className="mb-2 text-xs text-zinc-400">
+                    <div className="border-t border-amber-400/60 pt-3">
+                      <p className="mb-2 text-xs font-semibold text-zinc-800">
                         Deteksi Kata Kunci di Jawabanmu ({matchedKw.length}/{currentQ.keywords.length}):
                       </p>
                       <div className="flex flex-wrap gap-1.5">
@@ -767,8 +767,8 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                               key={kw}
                               className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${
                                 hit
-                                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                                  : 'border-zinc-800 bg-zinc-950 text-zinc-500'
+                                  ? 'border-emerald-700 bg-emerald-700 text-white'
+                                  : 'border-amber-400 bg-white/80 text-zinc-700'
                               }`}
                             >
                               {hit ? '✓ ' : ''}
@@ -780,14 +780,14 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                     </div>
 
                     {!currentRecord && (
-                      <div className="flex flex-wrap items-center gap-2 border-t border-zinc-900 pt-3">
-                        <span className="mr-auto text-xs text-zinc-400">
+                      <div className="flex flex-wrap items-center gap-2 border-t border-amber-400/60 pt-3">
+                        <span className="mr-auto text-xs font-semibold text-zinc-800">
                           Cocokkan dengan kunci di atas:
                         </span>
                         <button
                           type="button"
                           onClick={() => handleGradeEssay(true)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-bold text-black transition hover:bg-emerald-400"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-3.5 py-2 text-xs font-bold text-emerald-300 transition hover:bg-zinc-800"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           Jawaban Saya Sesuai
@@ -795,7 +795,7 @@ export const FlashcardQuizView: React.FC<FlashcardQuizViewProps> = ({
                         <button
                           type="button"
                           onClick={() => handleGradeEssay(false)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs font-bold text-rose-300 transition hover:bg-rose-500/20"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-rose-700 bg-rose-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-rose-500"
                         >
                           <XCircle className="h-3.5 w-3.5" />
                           Perlu Belajar Lagi
